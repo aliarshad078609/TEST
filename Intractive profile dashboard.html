@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        .boddy{
+            color: white;
+            background-color: black;
+        }
+
+        .container{
+            width: 60%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        #result{
+            font-weight: bold;
+            transition: 1s;
+        }
+
+        .weak{
+            color: rgb(136, 0, 0);
+        }
+
+        .normal{
+            color: rgb(150, 97, 0);
+        }
+
+        .strong{
+            color: rgb(0, 102, 0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Intractive Profile dashboard</h1>
+        <h2 id="username">Student Name</h2>
+        <P id="userinfo">Aspiring Web Developer</P>
+        <Button onclick="updatename()">Update info</Button>
+        <br>
+        <button onclick="updatetheme()">Switch Theme</button>
+        <br>
+        <H2>password Strength Checker</H2>
+        <input type="password" id="userpass">
+        <div style="display: flex;">
+            <p>Password Strength: </p> 
+            <p id="result">None</p>
+        </div>
+        <h2>Your Interest</h2>
+        <input type="text" id="userinterest">
+        <button onclick="addinterest()">Add Interest</button>
+        <ul id="interestresult"></ul>
+    </div>
+
+    <script>
+        function updatename(){
+            let name=document.getElementById("username");
+            let info=document.getElementById("userinfo");
+            name.textContent="Updated Student"
+            name.style.color="blue";
+            info.textContent="Frontend engineer in progress";
+            info.style.color="blue";
+        }
+
+        function updatetheme(){
+            let theme=document.querySelector("body");
+            theme.classList.toggle("boddy")
+        }
+
+        const password=document.getElementById("userpass");
+        const resultt=document.getElementById("result");
+
+        password.addEventListener("input", function(){
+            let a=password.value;
+            let strength=0;
+
+            if(a.length>=6){
+                strength++;
+            }
+            if(/[0-9]/.test(a)){
+                strength++;
+            }
+            if(/[A-Z]/.test(a)){
+                strength++;
+            }
+            if(/[@#$%^!&*]/.test(a)){
+                strength++
+            }
+
+            resultt.className="";
+            if(a.length===0){
+                resultt.textContent="None";
+                return;
+            }
+            if(strength<=1){
+                resultt.textContent="Weak Password";
+                resultt.classList.add("weak");
+            }
+            else if(strength==2 || strength==3){
+                resultt.textContent="Normal Password";
+                resultt.classList.add("normal");
+            }
+            else{
+                resultt.textContent="strong Password";
+                resultt.classList.add("strong");
+            }
+
+        })
+
+        function addinterest(){
+            let interest=document.getElementById("userinterest").value.trim();
+            if(interest!==""){
+                document.getElementById("interestresult").innerHTML+=`
+                <li>
+                    ${interest} <button onclick="removeinterest(this)"> <i class="fa-solid fa-xmark"></i> </button>
+                </li>
+                `;
+                document.getElementById("userinterest").value="";
+            }
+        } 
+        function removeinterest(btn){
+            btn.parentElement.remove();
+        }
+    </script>
+</body>
+</html>
